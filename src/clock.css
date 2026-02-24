@@ -1,0 +1,143 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0d0d0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  font-family: "Share Tech Mono", monospace;
+}
+
+.clock-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.segment-group {
+  display: flex;
+  gap: 4px;
+}
+
+.segment-label {
+  color: #444;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.flip-card {
+  width: 64px;
+  height: 84px;
+  perspective: 300px;
+  position: relative;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.flip-card-inner.flipping {
+  animation: flipDown 0.45s ease-in-out;
+}
+
+@keyframes flipDown {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(-90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #1e1e1e 50%, #161616 50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #f0f0f0;
+  border: 1px solid #2a2a2a;
+  overflow: hidden;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  user-select: none;
+}
+
+.card-face::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.5);
+  transform: translateY(-50%);
+}
+
+.card-face .digit-text {
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.02em;
+}
+
+.separator {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 18px;
+  align-self: center;
+}
+
+.separator span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #333;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.05);
+}
+
+.meridiem-block {
+  width: 56px;
+  height: 36px;
+  background: linear-gradient(135deg, #1a1a1a, #111);
+  border: 1px solid #2a2a2a;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition:
+    color 0.3s,
+    box-shadow 0.3s;
+  align-self: center;
+  margin-bottom: 18px;
+}
+
+.meridiem-block.pm {
+  color: #c0a060;
+  box-shadow: 0 0 12px rgba(192, 160, 96, 0.15);
+}
